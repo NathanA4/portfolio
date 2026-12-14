@@ -3,7 +3,7 @@ import { Section } from "../components/Section";
 import { about, profile } from "../data/profile";
 
 const facts = [
-  { k: "Focus", v: "Multi-agent systems, LLM agents, full-stack engineering, energy modelling" },
+  { k: "Focus", v: "Full-stack software engineering, multi-agent systems, LLM agents" },
   { k: "Studying", v: `B.Eng. Software Engineering, ${profile.school}` },
   { k: "Graduating", v: profile.graduation },
   { k: "Based in", v: profile.location },

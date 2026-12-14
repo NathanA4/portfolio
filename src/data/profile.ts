@@ -5,8 +5,8 @@ export const profile = {
   name: "Natnael Kebere",
   role: "Software Engineer",
   tagline:
-    "I build full-stack software for energy systems research, from simulators that balance electricity, hydrogen, and heat hour by hour to computer-vision tools for real-time city data.",
-  location: "Oshawa, Ontario",
+    "I'm a full-stack software engineer building reliable systems end to end, from multi-agent energy simulators to real-time computer-vision tools for city data.",
+  location: "Toronto, Ontario",
   school: "Ontario Tech University",
   graduation: "April 2027",
   links: {
@@ -20,8 +20,8 @@ export const profile = {
 export const about = [
   "I'm a Software Engineering student at Ontario Tech University, graduating in April 2027. I build software for systems where many independent parts have to cooperate: hybrid energy systems where electricity, hydrogen, and heat compete for the same limited resources, and the AI agents that coordinate them.",
   "Since 2024 I've been a research intern in the Energy Systems Lab. I built a hybrid energy system simulator end to end, from the dispatch algorithms to the React interface, and that work became a co-authored paper in MDPI Smart Cities.",
-  "My current research turns that simulator into a multi-agent system. In a first-author manuscript now under review, I designed a framework where Electricity, Hydrogen, and Thermal agents each simulate their own subsystem while a Location Coordinator negotiates who gets contested electricity, through an asynchronous, database-backed message handshake. Part of that work looks at how LLM-based agents communicate, and where a language-model layer fits: explaining negotiated decisions in plain language while the engineering models stay in charge of the numbers.",
-  "Alongside the research I worked on CityWatch, a platform that tracks a city's daily activity, on data pipelines, database performance, and an AI-assisted parking tool. I'm looking for software engineering roles in applied AI, multi-agent and LLM systems, energy, or infrastructure.",
+  "My current research turns that simulator into a multi-agent system. In a second co-authored paper, now under review, I designed a framework where Electricity, Hydrogen, and Thermal agents each simulate their own subsystem while a Location Coordinator negotiates who gets contested electricity, through an asynchronous, database-backed message handshake. Part of that work looks at how LLM-based agents communicate, and where a language-model layer fits: explaining negotiated decisions in plain language while the engineering models stay in charge of the numbers.",
+  "Alongside the research I worked on CityWatch, a platform that tracks a city's daily activity, on data pipelines, database performance, and an AI-assisted parking tool. I'm looking for software engineering roles, especially full-stack development, and I'm also interested in applied AI, multi-agent, and LLM systems.",
 ];
 
 export type Experience = {
@@ -46,7 +46,7 @@ export const experience: Experience[] = [
     start: "Apr 2024",
     end: "Present",
     kind: "Research",
-    stack: ["Flask", "React", "SQLAlchemy", "MySQL"],
+    stack: ["Python", "Flask", "React", "SQLAlchemy", "MySQL"],
     summary:
       "Built a full-stack hybrid energy system simulator, then extended it into a multi-agent system where independent agents negotiate shared resources.",
     points: [
@@ -55,7 +55,7 @@ export const experience: Experience[] = [
       "Designed a multi-agent architecture and explored LLM integration using AutoGen to interpret and explain autonomous agent decisions.",
       "Developed an asynchronous, database-backed communication protocol with resource negotiation, timeouts, and fault-tolerant fallback mechanisms.",
       "Implemented energy dispatch and optimization algorithms, achieving simulation accuracy within 5% of four published benchmarks.",
-      "Co-authored a published research paper in MDPI Smart Cities and authored a second manuscript on multi-agent coordination, currently under review.",
+      "Co-authored a published research paper in MDPI Smart Cities and co-authored a second manuscript on multi-agent coordination, currently under review.",
     ],
   },
   {
@@ -114,7 +114,7 @@ export const publications: Publication[] = [
   {
     title: "Multi-Agent Collaboration for Integrated Simulation of Resilient Hybrid Energy Systems",
     authors: "Natnael Kebere, Hossam A. Gabbar",
-    venue: "First-author manuscript",
+    venue: "Co-authored manuscript",
     year: "2026",
     status: "Under review",
   },
@@ -271,7 +271,7 @@ export const skills: SkillGroup[] = [
 
 // Where each skill shows up in real work. Used by the skills map to link a skill to evidence.
 export const skillEvidence: Record<string, string[]> = {
-  Python: ["rhes", "yolo", "parking"],
+  Python: ["esl", "rhes", "yolo", "parking"],
   SQL: ["rhes", "parts", "citywatch"],
   JavaScript: ["parts", "parking"],
   TypeScript: ["portfolio"],
