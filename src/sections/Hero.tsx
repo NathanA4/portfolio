@@ -43,7 +43,7 @@ export function Hero() {
           </motion.p>
 
           <motion.div {...rise(0.32)} className="mt-9 flex flex-wrap items-center gap-3">
-            <a href="#about" className="btn-solid">
+            <a href="#projects" className="btn-solid">
               See my work <ArrowDown size={14} />
             </a>
             <a href={profile.links.github} target="_blank" rel="noopener" className="btn" aria-label="GitHub profile">
