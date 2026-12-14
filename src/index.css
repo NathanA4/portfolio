@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 244 241 234;
+    --fg: 23 22 26;
+    --muted: 104 101 94;
+    --line: 216 211 199;
+    --surface: 236 232 222;
+    --accent: 194 65 12;
+    --elec: 214 133 0;
+    --h2: 14 140 154;
+    --heat: 206 54 60;
+    color-scheme: light;
+  }
+  .dark {
+    --bg: 14 14 12;
+    --fg: 236 234 226;
+    --muted: 146 143 133;
+    --line: 42 41 37;
+    --surface: 23 23 20;
+    --accent: 255 159 67;
+    --elec: 255 184 46;
+    --h2: 64 200 214;
+    --heat: 255 99 99;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.25);
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-muted;
+  }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line px-2.5 py-0.5 font-mono text-[11px] text-muted;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm transition-colors duration-200 hover:border-fg/40 hover:bg-surface;
+  }
+  .btn-solid {
+    @apply inline-flex items-center gap-2 rounded-full bg-fg px-4 py-2 text-sm text-bg transition-opacity duration-200 hover:opacity-85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 18px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 2px;
+    background: rgb(var(--line));
+    border-radius: 2px;
+  }
+  .range::-moz-range-track {
+    height: 2px;
+    background: rgb(var(--line));
+  }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    margin-top: -7px;
+    height: 16px;
+    width: 16px;
+    border-radius: 999px;
+    background: rgb(var(--bg));
+    border: 2px solid rgb(var(--fg));
+    transition: transform 0.15s;
+  }
+  .range::-moz-range-thumb {
+    height: 12px;
+    width: 12px;
+    border-radius: 999px;
+    background: rgb(var(--bg));
+    border: 2px solid rgb(var(--fg));
+  }
+  .range:hover::-webkit-slider-thumb {
+    transform: scale(1.15);
+  }
+  .range:focus-visible {
+    outline: none;
+  }
+  .range:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 3px rgb(var(--accent) / 0.45);
+  }
+  .range:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 3px rgb(var(--accent) / 0.45);
+  }
+}
+
+.case-dialog[open] {
+  animation: case-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.case-dialog[open]::backdrop {
+  animation: fade-in 0.3s ease-out;
+}
+@keyframes case-in {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 50%), rgb(var(--accent) / 0.08), transparent 60%);
+  z-index: 1;
+}
+.spotlight:hover::after {
+  opacity: 1;
+}
+@media (hover: none) {
+  .spotlight::after {
+    display: none;
+  }
+}
