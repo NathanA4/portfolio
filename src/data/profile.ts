@@ -19,11 +19,11 @@ export const profile = {
 };
 
 export const about = [
-  "I'm a Software Engineering student at Ontario Tech University, graduating in April 2027, with experience in full-stack development, applied AI, and multi-agent systems. I enjoy building software end to end, from designing backend architectures, REST APIs, and databases to developing interactive front ends with React and Vue. More recently, I've been exploring how large language models and collaborative AI agents can solve complex, real-world problems.",
-  "Since 2024, I've been a Research Intern at the Energy Systems Lab, where I designed and developed a full-stack hybrid energy system simulator from the ground up. My work spans simulation algorithms, backend services, database architecture, and user interface development, contributing to a co-authored research paper published in MDPI Smart Cities.",
-  "My current research focuses on extending this platform into a distributed multi-agent system, where independent agents communicate, negotiate, and coordinate shared energy resources through an asynchronous, database-backed communication framework. This work is the subject of a second co-authored research paper currently under review. I'm also exploring the integration of LLM-powered agents to automate scenario configuration, execution, and evaluation while making complex engineering decisions easier to understand.",
-  "Beyond research, I've contributed to CityWatch, a smart city platform, working on data pipelines, database performance optimization, and AI-assisted parking solutions.",
-  "I'm particularly interested in building scalable and reliable software that solves meaningful problems. I'm currently seeking software engineering opportunities in full-stack development, backend engineering, applied AI, and LLM-based systems.",
+  "I'm a Software Engineering student at Ontario Tech University, graduating in April 2027. I like building software end to end: backend services, REST APIs and databases, plus front ends in React and Vue.",
+  "Since 2024 I've been a Research Intern at the Energy Systems Lab, where I built a full-stack simulation platform from scratch with Python, Flask, React and MySQL. My Flask APIs and data pipelines cut the time for each cost analysis from about 2 hours to 15 minutes, and that work led to a paper I co-wrote in MDPI Smart Cities.",
+  "Now I'm turning that platform into a multi-agent system. Four independent agents talk to each other through async messages stored in a database and negotiate how to share resources, with timeouts and fallbacks so the system keeps running if one fails. I also built a machine learning forecaster in scikit-learn that cut forecast error by up to 17.5%. A second paper on this work is under review.",
+  "I also worked as a Software Developer Intern on CityWatch, a real-time city monitoring platform used by about 250 students. I built backend services in TypeScript, Express and PostgreSQL, made database queries about 70% faster, and automated our AWS setup with CloudFormation. I also set up CI/CD with GitHub Actions and tests, and built an AI parking tool that tracks about 70 spots from live campus cameras.",
+  "I care about software that is reliable and solves real problems. I'm looking for full-time roles in backend, full-stack or applied AI engineering.",
 ];
 
 export type Experience = {
@@ -48,16 +48,14 @@ export const experience: Experience[] = [
     start: "Apr 2024",
     end: "Present",
     kind: "Research",
-    stack: ["Python", "Flask", "React", "SQLAlchemy", "MySQL"],
+    stack: ["Python", "Flask", "React", "SQLAlchemy", "MySQL", "scikit-learn", "pytest"],
     summary:
-      "Built a full-stack hybrid energy system simulator, then extended it into a multi-agent system where independent agents negotiate shared resources.",
+      "Built a full-stack simulation platform, then extended it into a multi-agent system where independent agents negotiate shared resources.",
     points: [
-      "Developed a full-stack hybrid energy system simulator supporting 12 component types and 25-year demand forecasting.",
-      "Engineered RESTful APIs using Flask and MySQL, reducing scenario analysis time by 87.5%, from 2 hours to 15 minutes.",
-      "Designed a multi-agent architecture and explored LLM integration using AutoGen to interpret and explain autonomous agent decisions.",
-      "Developed an asynchronous, database-backed communication protocol with resource negotiation, timeouts, and fault-tolerant fallback mechanisms.",
-      "Implemented energy dispatch and optimization algorithms, achieving simulation accuracy within 5% of four published benchmarks.",
-      "Co-authored a published research paper in MDPI Smart Cities and co-authored a second manuscript on multi-agent coordination, currently under review.",
+      "Engineered a full-stack simulation platform with 12 configurable component models and 25-year demand projections.",
+      "Built a 30-endpoint Flask REST API and data pipelines, cutting per-scenario cost analysis from ~2 hours to ~15 min.",
+      "Architected a 4-agent system that negotiates resource allocation over async, database-backed messaging with timeouts and fallbacks; wrote 40 pytest unit tests reaching 94% coverage of the core modules.",
+      "Developed a scikit-learn forecaster (gradient boosting, random forest, ridge), retrained yearly on 3 years of data, that cut 24-hour forecast error by up to 17.5% vs. a same-hour baseline.",
     ],
   },
   {
@@ -68,13 +66,14 @@ export const experience: Experience[] = [
     start: "Feb 2024",
     end: "Mar 2026",
     kind: "Industry",
-    stack: ["Flask", "React", "AWS RDS"],
+    stack: ["TypeScript", "Express.js", "PostgreSQL", "AWS (EC2, RDS, CloudFormation)", "GitHub Actions"],
     summary:
-      "Built backend and data components for a platform that tracks a city's daily activity in real time.",
+      "Built backend services for a real-time city monitoring platform used by about 250 students.",
     points: [
-      "Built backend and data components for CityWatch, a platform that tracks a city's daily activity in real time, including weather and natural-gas consumption.",
-      "Piped live OpenWeather data into a real-time pipeline, improving natural-gas forecast accuracy by 5% over baseline.",
+      "Developed TypeScript/Express.js backend services for a real-time city monitoring platform used by ~250 students.",
       "Cut query latency ~70% on an AWS RDS (MariaDB) database by adding indexes and restructuring the schema.",
+      "Automated AWS provisioning of EC2, Elastic IPs, and RDS with CloudFormation YAML and set up GitHub Actions CI/CD with unit, integration, and Postman API tests.",
+      "Integrated IESO, OpenWeather, and natural-gas data via REST APIs, improving gas forecast accuracy by 5% over baseline.",
     ],
   },
 ];
@@ -276,20 +275,22 @@ export const skillEvidence: Record<string, string[]> = {
   Python: ["esl", "rhes", "yolo", "parking"],
   SQL: ["rhes", "parts", "citywatch"],
   JavaScript: ["parts", "parking"],
-  TypeScript: ["portfolio"],
-  Flask: ["rhes", "yolo", "parts", "citywatch", "esl"],
-  React: ["rhes", "parts", "citywatch", "esl", "portfolio"],
-  "Vue.js": ["parking", "citywatch"],
+  TypeScript: ["citywatch", "portfolio"],
+  Flask: ["rhes", "yolo", "parts", "esl"],
+  React: ["rhes", "parts", "esl", "portfolio"],
+  "Vue.js": ["parking"],
+  Express: ["citywatch"],
   SQLAlchemy: ["rhes", "esl"],
-  "REST APIs": ["rhes", "parts"],
+  "REST APIs": ["rhes", "parts", "esl", "citywatch"],
   OpenCV: ["yolo"],
   YOLO: ["parking", "yolo"],
   "Tailwind CSS": ["parts", "portfolio"],
   MySQL: ["rhes", "parts", "esl"],
   MariaDB: ["citywatch"],
+  PostgreSQL: ["citywatch"],
   MongoDB: ["yolo"],
   "AWS RDS": ["citywatch"],
-  "CI/CD": ["parking", "portfolio"],
+  "CI/CD": ["citywatch", "parking", "portfolio"],
   Git: ["rhes", "yolo", "parts", "portfolio"],
 };
 
