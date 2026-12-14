@@ -13,6 +13,7 @@ export const profile = {
     github: "https://github.com/NathanA4",
     linkedin: "https://www.linkedin.com/in/nathanielkebere",
     githubUser: "NathanA4",
+    email: "Keberenatnael@gmail.com",
   },
   siteUrl: "https://nathana4.github.io/portfolio/",
 };
@@ -60,7 +61,7 @@ export const experience: Experience[] = [
   },
   {
     id: "citywatch",
-    role: "Full Stack Developer Intern",
+    role: "Software Developer Intern",
     org: "CityWatch",
     place: "Ontario Tech University",
     start: "Feb 2024",
@@ -297,7 +298,7 @@ export const evidenceLabels: Record<string, string> = {
   yolo: "YOLOv8 Multi-Feed Detection",
   parts: "Airplane Parts Management System",
   esl: "Research Intern, Energy Systems Lab",
-  citywatch: "Full Stack Developer Intern, CityWatch",
+  citywatch: "Software Developer Intern, CityWatch",
   portfolio: "This portfolio",
 };
 
@@ -321,5 +322,6 @@ export const education = {
 
 export const sections = [
   { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
   { id: "education", label: "Education" },
 ] as const;
