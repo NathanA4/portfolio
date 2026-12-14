@@ -19,10 +19,11 @@ export const profile = {
 };
 
 export const about = [
-  "I'm a Software Engineering student at Ontario Tech University, graduating in April 2027. I build software for systems where many independent parts have to cooperate: hybrid energy systems where electricity, hydrogen, and heat compete for the same limited resources, and the AI agents that coordinate them.",
-  "Since 2024 I've been a research intern in the Energy Systems Lab. I built a hybrid energy system simulator end to end, from the dispatch algorithms to the React interface, and that work became a co-authored paper in MDPI Smart Cities.",
-  "My current research turns that simulator into a multi-agent system. In a second co-authored paper, now under review, I designed a framework where Electricity, Hydrogen, and Thermal agents each simulate their own subsystem while a Location Coordinator negotiates who gets contested electricity, through an asynchronous, database-backed message handshake. Part of that work looks at how LLM-based agents communicate, and where a language-model layer fits: explaining negotiated decisions in plain language while the engineering models stay in charge of the numbers.",
-  "Alongside the research I worked on CityWatch, a platform that tracks a city's daily activity, on data pipelines, database performance, and an AI-assisted parking tool. I'm looking for software engineering roles, especially full-stack development, and I'm also interested in applied AI, multi-agent, and LLM systems.",
+  "I'm a Software Engineering student at Ontario Tech University, graduating in April 2027, with experience in full-stack development, applied AI, and multi-agent systems. I enjoy building software end to end, from designing backend architectures, REST APIs, and databases to developing interactive front ends with React and Vue. More recently, I've been exploring how large language models and collaborative AI agents can solve complex, real-world problems.",
+  "Since 2024, I've been a Research Intern at the Energy Systems Lab, where I designed and developed a full-stack hybrid energy system simulator from the ground up. My work spans simulation algorithms, backend services, database architecture, and user interface development, contributing to a co-authored research paper published in MDPI Smart Cities.",
+  "My current research focuses on extending this platform into a distributed multi-agent system, where independent agents communicate, negotiate, and coordinate shared energy resources through an asynchronous, database-backed communication framework. This work is the subject of a second co-authored research paper currently under review. I'm also exploring the integration of LLM-powered agents to automate scenario configuration, execution, and evaluation while making complex engineering decisions easier to understand.",
+  "Beyond research, I've contributed to CityWatch, a smart city platform, working on data pipelines, database performance optimization, and AI-assisted parking solutions.",
+  "I'm particularly interested in building scalable and reliable software that solves meaningful problems. I'm currently seeking software engineering opportunities in full-stack development, backend engineering, applied AI, and LLM-based systems.",
 ];
 
 export type Experience = {
@@ -329,6 +330,7 @@ export const education = {
 export const sections = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
+  { id: "research", label: "Research" },
   { id: "projects", label: "Projects" },
   { id: "education", label: "Education" },
 ] as const;
