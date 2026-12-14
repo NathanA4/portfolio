@@ -1,23 +1,29 @@
-import { ArrowUpRight } from "lucide-react";
+import { Footer } from "./components/Footer";
+import { ThemeToggle } from "./components/ThemeToggle";
+import { useTheme } from "./hooks/useTheme";
+import { About } from "./sections/About";
+import { Education } from "./sections/Education";
+import { profile } from "./data/profile";
 
 export default function App() {
+  const { theme, toggle } = useTheme();
   return (
-    <main className="mx-auto flex min-h-screen max-w-page flex-col justify-center px-5 sm:px-8">
-      <p className="eyebrow mb-6">Software Engineer · Oshawa, Ontario</p>
-      <h1 className="font-display text-[clamp(3.4rem,9vw,7.25rem)] leading-[0.9] tracking-[-0.02em]">
-        Natnael <span className="italic text-muted">Kebere</span>
-      </h1>
-      <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-fg/80">
-        Full-stack software for energy systems research, applied AI, and real-time data.
-      </p>
-      <div className="mt-9 flex flex-wrap gap-3">
-        <a href="https://github.com/NathanA4" target="_blank" rel="noopener" className="btn">
-          GitHub <ArrowUpRight size={14} />
-        </a>
-        <a href="https://www.linkedin.com/in/nathanielkebere" target="_blank" rel="noopener" className="btn">
-          LinkedIn <ArrowUpRight size={14} />
-        </a>
-      </div>
-    </main>
+    <>
+      <header className="mx-auto flex h-16 max-w-page items-center justify-between px-5 sm:px-8">
+        <span className="text-sm tracking-tight">Natnael Kebere</span>
+        <ThemeToggle theme={theme} onToggle={toggle} />
+      </header>
+      <main>
+        <section className="mx-auto max-w-page px-5 pb-20 pt-16 sm:px-8">
+          <h1 className="font-display text-6xl leading-none sm:text-7xl">
+            Natnael <span className="italic text-muted">Kebere</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-fg/80">{profile.tagline}</p>
+        </section>
+        <About />
+        <Education />
+      </main>
+      <Footer />
+    </>
   );
 }
