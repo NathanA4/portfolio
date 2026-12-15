@@ -7,6 +7,7 @@ import { Experience } from "./sections/Experience";
 import { Hero } from "./sections/Hero";
 import { Projects } from "./sections/Projects";
 import { Research } from "./sections/Research";
+import { Skills } from "./sections/Skills";
 
 export default function App() {
   const { theme, toggle } = useTheme();
@@ -19,6 +20,7 @@ export default function App() {
         <Experience />
         <Research />
         <Projects />
+        <Skills />
         <Education />
       </main>
       <Footer />
