@@ -52,7 +52,7 @@ export const experience: Experience[] = [
     summary:
       "Built a full-stack simulation platform, then extended it into a multi-agent system where independent agents negotiate shared resources.",
     points: [
-      "Engineered a full-stack simulation platform with 12 configurable component models and 25-year demand projections.",
+      "Developed a Flask/React web app for designing and simulating systems from 12 configurable components over 25 years.",
       "Built a 30-endpoint Flask REST API and data pipelines, cutting per-scenario cost analysis from ~2 hours to ~15 min.",
       "Architected a 4-agent system that negotiates resource allocation over async, database-backed messaging with timeouts and fallbacks; wrote 40 pytest unit tests reaching 94% coverage of the core modules.",
       "Developed a scikit-learn forecaster (gradient boosting, random forest, ridge), retrained yearly on 3 years of data, that cut 24-hour forecast error by up to 17.5% vs. a same-hour baseline.",

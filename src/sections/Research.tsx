@@ -2,6 +2,7 @@ import { ArrowUpRight, FlaskConical } from "lucide-react";
 import { DispatchExplorer } from "../components/DispatchExplorer";
 import { Reveal } from "../components/Reveal";
 import { Section } from "../components/Section";
+import { Spotlight } from "../components/Spotlight";
 import { publications, researchHighlights } from "../data/profile";
 
 
@@ -59,7 +60,8 @@ export function Research() {
         </div>
 
         <p className="eyebrow md:mt-10">What the paper contributes</p>
-        <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 md:mt-10">
+        <Spotlight className="rounded-2xl md:mt-10">
+          <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
           {researchHighlights.map((r, i) => (
             <li key={r.label} className="bg-bg p-6">
               <Reveal delay={i * 0.05}>
@@ -69,7 +71,8 @@ export function Research() {
               </Reveal>
             </li>
           ))}
-        </ul>
+          </ul>
+        </Spotlight>
 
         <div className="md:mt-10">
           <p className="eyebrow">Try the dispatch logic</p>

@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { EnergyField } from "../components/EnergyField";
 import { GitHubIcon, LinkedInIcon } from "../components/Icons";
 import { profile, publications } from "../data/profile";
+import { sectionHref } from "../lib/sectionLinks";
 
 const paper = publications[0];
 
@@ -43,7 +44,7 @@ export function Hero() {
           </motion.p>
 
           <motion.div {...rise(0.32)} className="mt-9 flex flex-wrap items-center gap-3">
-            <a href="#projects" className="btn-solid">
+            <a href={sectionHref("projects")} className="btn-solid">
               See my work <ArrowDown size={14} />
             </a>
             <a href={profile.links.github} target="_blank" rel="noopener" className="btn" aria-label="GitHub profile">
