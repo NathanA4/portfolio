@@ -48,6 +48,10 @@ export function Projects() {
                         </h3>
                         <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted">{p.blurb}</p>
 
+                        <div className="mt-5 aspect-[2/1] rounded-xl border border-line bg-surface/50 p-3 lg:hidden">
+                          <ProjectVisual kind={p.visual} active />
+                        </div>
+
                         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
                           <ul className="flex flex-wrap gap-1.5" aria-label="Technologies">
                             {p.stack.map((s) => (
