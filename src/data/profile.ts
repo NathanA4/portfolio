@@ -335,4 +335,6 @@ export const sections = [
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
   { id: "education", label: "Education" },
+  { id: "github", label: "GitHub" },
+  { id: "contact", label: "Contact" },
 ] as const;

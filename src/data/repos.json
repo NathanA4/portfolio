@@ -1,0 +1,110 @@
+[
+  {
+    "name": "Airplane-Parts-Management-System",
+    "html_url": "https://github.com/NathanA4/Airplane-Parts-Management-System",
+    "description": "Developing an System using Flask, MySQL, React, and Tailwind CSS, allowing users to design airplanes, save configurations, and optimize parts and measurements for their Physical Model (PSM).",
+    "language": "JavaScript",
+    "stargazers_count": 1,
+    "fork": false,
+    "pushed_at": "2024-11-25T03:50:29Z"
+  },
+  {
+    "name": "Backend-NRHESS",
+    "html_url": "https://github.com/NathanA4/Backend-NRHESS",
+    "description": null,
+    "language": "Python",
+    "stargazers_count": 0,
+    "fork": false,
+    "pushed_at": "2026-10-13T23:24:18Z"
+  },
+  {
+    "name": "CarDetection",
+    "html_url": "https://github.com/NathanA4/CarDetection",
+    "description": null,
+    "language": "Python",
+    "stargazers_count": 0,
+    "fork": false,
+    "pushed_at": "2024-04-09T03:31:00Z"
+  },
+  {
+    "name": "city-watch-frontend",
+    "html_url": "https://github.com/NathanA4/city-watch-frontend",
+    "description": "continuation",
+    "language": "Vue",
+    "stargazers_count": 0,
+    "fork": true,
+    "pushed_at": "2024-03-03T21:52:09Z"
+  },
+  {
+    "name": "city-watch-server",
+    "html_url": "https://github.com/NathanA4/city-watch-server",
+    "description": null,
+    "language": "TypeScript",
+    "stargazers_count": 0,
+    "fork": true,
+    "pushed_at": "2024-03-03T21:50:01Z"
+  },
+  {
+    "name": "FinanceTracker",
+    "html_url": "https://github.com/NathanA4/FinanceTracker",
+    "description": null,
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "fork": false,
+    "pushed_at": "2023-10-30T15:33:42Z"
+  },
+  {
+    "name": "portfolio",
+    "html_url": "https://github.com/NathanA4/portfolio",
+    "description": "Personal software engineering portfolio. Live: https://nathana4.github.io/portfolio/",
+    "language": "TypeScript",
+    "stargazers_count": 1,
+    "fork": false,
+    "pushed_at": "2026-12-16T01:08:25Z"
+  },
+  {
+    "name": "Restaurant-Web-App",
+    "html_url": "https://github.com/NathanA4/Restaurant-Web-App",
+    "description": null,
+    "language": "JavaScript",
+    "stargazers_count": 0,
+    "fork": false,
+    "pushed_at": "2023-12-29T21:49:05Z"
+  },
+  {
+    "name": "temp_distribution",
+    "html_url": "https://github.com/NathanA4/temp_distribution",
+    "description": null,
+    "language": "Python",
+    "stargazers_count": 0,
+    "fork": false,
+    "pushed_at": "2026-04-09T01:59:08Z"
+  },
+  {
+    "name": "To-do-list",
+    "html_url": "https://github.com/NathanA4/To-do-list",
+    "description": null,
+    "language": "CSS",
+    "stargazers_count": 0,
+    "fork": false,
+    "pushed_at": "2023-11-08T04:25:24Z"
+  },
+  {
+    "name": "transactionhub",
+    "html_url": "https://github.com/NathanA4/transactionhub",
+    "description": "Distributed payment processing infrastructure featuring idempotent transactions, double-entry accounting, intelligent payment routing, and fault-tolerant event-driven architecture.",
+    "language": "Java",
+    "stargazers_count": 1,
+    "fork": false,
+    "pushed_at": "2026-12-16T01:10:03Z"
+  },
+  {
+    "name": "WeatherApp",
+    "html_url": "https://github.com/NathanA4/WeatherApp",
+    "description": null,
+    "language": "Python",
+    "stargazers_count": 0,
+    "fork": false,
+    "pushed_at": "2023-11-07T03:31:06Z"
+  }
+]

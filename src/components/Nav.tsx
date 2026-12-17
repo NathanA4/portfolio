@@ -1,9 +1,10 @@
 import { AnimatePresence, motion } from "motion/react";
-import { Command, Menu, X } from "lucide-react";
+import { Command, FileText, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { sections } from "../data/profile";
 import { useActiveSection } from "../hooks/useActiveSection";
 import type { Theme } from "../hooks/useTheme";
+import { RESUME_PDF } from "../lib/paths";
 import { sectionHref } from "../lib/sectionLinks";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -85,6 +86,9 @@ export function Nav({ theme, onToggleTheme, onOpenPalette }: Props) {
             </button>
           )}
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+          <a href={RESUME_PDF} target="_blank" rel="noopener" className="btn-solid hidden h-9 sm:inline-flex">
+            <FileText size={14} /> Resume
+          </a>
           <button
             type="button"
             className="grid h-9 w-9 place-items-center rounded-full border border-line lg:hidden"
@@ -126,6 +130,11 @@ export function Nav({ theme, onToggleTheme, onOpenPalette }: Props) {
                   </a>
                 </motion.li>
               ))}
+              <li className="pt-6">
+                <a href={RESUME_PDF} target="_blank" rel="noopener" className="btn-solid">
+                  <FileText size={14} /> Resume (PDF)
+                </a>
+              </li>
             </ul>
           </motion.div>
         )}

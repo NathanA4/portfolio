@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, BookOpen, Mail, CornerDownLeft, Hash, Moon, Search } from "lucide-react";
+import { ArrowUpRight, BookOpen, Mail, CornerDownLeft, Download, FileText, Hash, Moon, Search } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ElementType } from "react";
 import { profile, publications, sections } from "../data/profile";
+import { RESUME_PDF } from "../lib/paths";
 import { goToSection } from "../lib/sectionLinks";
 import { GitHubIcon, LinkedInIcon } from "./Icons";
 
@@ -34,6 +35,19 @@ export function CommandPalette({ open, onClose, onToggleTheme }: Props) {
         icon: Hash,
         run: () => goToSection(s.id),
       })),
+      { id: "resume", label: "Open resume", group: "Actions", icon: FileText, hint: "PDF", run: () => openUrl(RESUME_PDF) },
+      {
+        id: "resume-dl",
+        label: "Download resume",
+        group: "Actions",
+        icon: Download,
+        run: () => {
+          const a = document.createElement("a");
+          a.href = RESUME_PDF;
+          a.download = "Natnael_Kebere_Resume.pdf";
+          a.click();
+        },
+      },
       { id: "theme", label: "Toggle light / dark", group: "Actions", icon: Moon, run: onToggleTheme },
       { id: "email", label: `Email ${profile.links.email}`, group: "Links", icon: Mail, run: () => (window.location.href = `mailto:${profile.links.email}`) },
       { id: "paper", label: "Read the paper on MDPI", group: "Links", icon: BookOpen, run: () => openUrl(paper.url!) },

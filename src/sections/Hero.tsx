@@ -1,8 +1,9 @@
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, FileText } from "lucide-react";
 import { EnergyField } from "../components/EnergyField";
 import { GitHubIcon, LinkedInIcon } from "../components/Icons";
 import { profile, publications } from "../data/profile";
+import { RESUME_PDF } from "../lib/paths";
 import { sectionHref } from "../lib/sectionLinks";
 
 const paper = publications[0];
@@ -46,6 +47,9 @@ export function Hero() {
           <motion.div {...rise(0.32)} className="mt-9 flex flex-wrap items-center gap-3">
             <a href={sectionHref("projects")} className="btn-solid">
               See my work <ArrowDown size={14} />
+            </a>
+            <a href={RESUME_PDF} target="_blank" rel="noopener" className="btn">
+              <FileText size={14} /> Resume
             </a>
             <a href={profile.links.github} target="_blank" rel="noopener" className="btn" aria-label="GitHub profile">
               <GitHubIcon size={14} />
