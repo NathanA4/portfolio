@@ -87,8 +87,8 @@ export function Projects() {
 
         <div className="hidden lg:block">
           <div className="sticky top-28">
-            <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-surface/50 p-6">
-              <div key={active.id} className="h-full animate-[fade-in_0.4s_ease-out]">
+            <div className="grid aspect-[16/10] place-items-center overflow-hidden rounded-2xl border border-line bg-surface/50 p-5">
+              <div key={active.id} className="w-full animate-[fade-in_0.4s_ease-out]">
                 <ProjectVisual kind={active.visual} active />
               </div>
             </div>

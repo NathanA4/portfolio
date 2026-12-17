@@ -45,11 +45,11 @@ export const HOURS = 72;
 export const OUTAGE = { from: 30, to: 54 } as const;
 
 const BATTERY_EFF = 0.92; // one-way
-const ELY_POWER = 12; // MW electrolyzer input limit
+const ELY_POWER = 25; // MW electrolyzer input limit
 const ELY_EFF = 0.65;
-const FC_POWER = 10; // MW fuel cell output limit
+const FC_POWER = 22; // MW fuel cell output limit
 const FC_EFF = 0.55;
-const H2_CAP = 240; // MWh (as stored hydrogen energy)
+const H2_CAP = 400; // MWh (as stored hydrogen energy)
 
 // Deterministic pseudo-random so the chart is stable between renders.
 function noise(i: number) {
@@ -178,7 +178,7 @@ export const PRESETS: { name: string; note: string; config: Config }[] = [
   },
   {
     name: "Outage, hybrid",
-    note: "Same outage with baseload and hydrogen. Long-duration storage covers the gap.",
-    config: { solar: 40, wind: 20, nuclear: 8, battery: 40, hydrogen: true, outage: true },
+    note: "Same outage with more generation, a larger battery, and hydrogen. Long-duration storage covers the gap.",
+    config: { solar: 45, wind: 25, nuclear: 10, battery: 60, hydrogen: true, outage: true },
   },
 ];

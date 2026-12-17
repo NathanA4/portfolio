@@ -151,8 +151,8 @@ export function DispatchExplorer() {
       <div className="min-w-0 p-5 sm:p-6">
         <dl className="mb-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4" aria-live="polite">
           {[
-            { k: "Unmet demand", v: `${fmt(summary.unmetPct, 1)}%`, warn: summary.unmetPct > 0.05 },
-            { k: "Unmet in outage", v: config.outage ? `${fmt(summary.outageUnmetPct, 1)}%` : "n/a", warn: summary.outageUnmetPct > 0.05 },
+            { k: "Unmet demand", v: `${fmt(summary.unmetPct, 1)}%`, warn: summary.unmetPct >= 0.5 },
+            { k: "Unmet in outage", v: config.outage ? `${fmt(summary.outageUnmetPct, 1)}%` : "n/a", warn: summary.outageUnmetPct >= 0.5 },
             { k: "Self-sufficiency", v: `${fmt(summary.selfSufficiency)}%` },
             { k: "Curtailed", v: `${fmt(summary.curtailed)} MWh` },
           ].map((m) => (
