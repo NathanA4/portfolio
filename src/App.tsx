@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { CommandPalette, usePaletteShortcut } from "./components/CommandPalette";
 import { Footer } from "./components/Footer";
 import { Nav } from "./components/Nav";
@@ -17,7 +17,6 @@ export default function App() {
   const { theme, toggle } = useTheme();
   const [paletteOpen, setPaletteOpen] = useState(false);
   usePaletteShortcut(setPaletteOpen);
-  const openPalette = useCallback(() => setPaletteOpen(true), []);
 
   return (
     <>
@@ -27,7 +26,7 @@ export default function App() {
       >
         Skip to content
       </a>
-      <Nav theme={theme} onToggleTheme={toggle} onOpenPalette={openPalette} />
+      <Nav theme={theme} onToggleTheme={toggle} />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <About />

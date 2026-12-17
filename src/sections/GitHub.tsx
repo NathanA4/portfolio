@@ -47,7 +47,6 @@ function timeAgo(iso: string) {
 
 export function GitHubSection() {
   const [repos, setRepos] = useState<Repo[]>((snapshot as Repo[]).filter((r) => !HIDDEN.has(r.name)));
-  const [live, setLive] = useState(false);
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -60,7 +59,6 @@ export function GitHubSection() {
       .then((data: Repo[]) => {
         if (Array.isArray(data) && data.length) {
           setRepos(data.filter((r) => r.name !== profile.links.githubUser && !HIDDEN.has(r.name)));
-          setLive(true);
         }
       })
       .catch(() => {
@@ -177,7 +175,6 @@ export function GitHubSection() {
             <a href={profile.links.github} target="_blank" rel="noopener" className="btn">
               <GitHubIcon size={14} /> github.com/{profile.links.githubUser}
             </a>
-            <p className="font-mono text-[10px] text-muted">{live ? "Live from the GitHub API" : "Snapshot. Live data unavailable."}</p>
           </div>
         </Reveal>
       </div>

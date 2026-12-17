@@ -151,31 +151,34 @@ export type Project = {
   problem: string;
   approach: string[];
   outcome: string[];
-  visual: "dispatch" | "parking" | "detection" | "parts";
+  visual: "payments" | "parking" | "detection" | "parts";
+  inProgress?: boolean;
 };
 
 export const projects: Project[] = [
   {
-    id: "rhes",
-    title: "Hybrid Energy System Simulator",
-    period: "2024 to present",
+    id: "transactionhub",
+    title: "TransactionHub",
+    period: "Dec 2026 to present",
     blurb:
-      "Chronological simulator that balances electricity, hydrogen, and heat across 12 component types and scores each design for resilience.",
-    stack: ["Python", "Flask", "SQLAlchemy", "MySQL", "React"],
-    context: "Energy Systems Lab, Ontario Tech University",
+      "Payment processing platform designed so that a retried request never charges twice. In progress, using simulated funds only.",
+    stack: ["Java", "Spring Boot", "PostgreSQL", "Docker", "Next.js", "TypeScript"],
+    repo: "https://github.com/NathanA4/transactionhub",
+    context: "Public repository on GitHub",
     problem:
-      "Planning a resilient hybrid energy system means comparing many designs across electricity, hydrogen, and heat over long horizons. Costing out a single scenario took around two hours, which limited how many designs could be compared.",
+      "Payment systems have to stay correct when things go wrong: clients retry, gateways time out, and messages arrive twice. TransactionHub is a sandbox for building a platform that handles those cases, without touching real money or card data.",
     approach: [
-      "Modelled 12 component types across renewables, nuclear, batteries, hydrogen, and thermal systems, with demand projected over 25-year horizons.",
-      "Wrote the dispatch and energy-balancing loop: surplus charges storage, and deficits draw from battery, then hydrogen, then grid, within state-of-charge and power limits.",
-      "Exposed the engine through Flask APIs backed by MySQL, with a React front end for configuring scenarios and reading results.",
+      "Set up a Spring Boot payment engine on PostgreSQL, with versioned database migrations for currencies, merchants, and users.",
+      "Wrote a money type that stores exact integer amounts, never rounds, and refuses to mix currencies.",
+      "Gave every request an ID for tracing and every API error the same response format.",
+      "Added database tests that run against a real PostgreSQL server, a Docker Compose setup, and a GitHub Actions workflow that builds and tests each push.",
     ],
     outcome: [
-      "Per-scenario cost analysis went from about 2 hours to about 15 minutes.",
-      "Benchmarked against 4 published case studies, matching their results within 5%.",
-      "Results are reported in a co-authored paper in MDPI Smart Cities (2026).",
+      "In progress: the backend foundation, database, and CI are in place.",
+      "Next: payment flow, idempotency, double-entry ledger, and gateway routing.",
     ],
-    visual: "dispatch",
+    visual: "payments",
+    inProgress: true,
   },
   {
     id: "parking",
@@ -272,30 +275,32 @@ export const skills: SkillGroup[] = [
 
 // Where each skill shows up in real work. Used by the skills map to link a skill to evidence.
 export const skillEvidence: Record<string, string[]> = {
-  Python: ["esl", "rhes", "yolo", "parking"],
-  SQL: ["rhes", "parts", "citywatch"],
+  Python: ["esl", "yolo", "parking"],
+  SQL: ["parts", "citywatch"],
   JavaScript: ["parts", "parking"],
-  TypeScript: ["citywatch", "portfolio"],
-  Flask: ["rhes", "yolo", "parts", "esl"],
-  React: ["rhes", "parts", "esl", "portfolio"],
+  Java: ["transactionhub"],
+  TypeScript: ["transactionhub", "citywatch", "portfolio"],
+  Flask: ["yolo", "parts", "esl"],
+  React: ["parts", "esl", "portfolio"],
   "Vue.js": ["parking"],
   Express: ["citywatch"],
-  SQLAlchemy: ["rhes", "esl"],
-  "REST APIs": ["rhes", "parts", "esl", "citywatch"],
+  SQLAlchemy: ["esl"],
+  "REST APIs": ["parts", "esl", "citywatch"],
   OpenCV: ["yolo"],
   YOLO: ["parking", "yolo"],
   "Tailwind CSS": ["parts", "portfolio"],
-  MySQL: ["rhes", "parts", "esl"],
+  MySQL: ["parts", "esl"],
   MariaDB: ["citywatch"],
-  PostgreSQL: ["citywatch"],
+  PostgreSQL: ["transactionhub", "citywatch"],
+  Docker: ["transactionhub"],
   MongoDB: ["yolo"],
   "AWS RDS": ["citywatch"],
-  "CI/CD": ["citywatch", "parking", "portfolio"],
-  Git: ["rhes", "yolo", "parts", "portfolio"],
+  "CI/CD": ["transactionhub", "citywatch", "parking", "portfolio"],
+  Git: ["yolo", "parts", "portfolio"],
 };
 
 export const evidenceLabels: Record<string, string> = {
-  rhes: "Hybrid Energy System Simulator",
+  transactionhub: "TransactionHub",
   parking: "AI-Assisted Parking Availability",
   yolo: "YOLOv8 Multi-Feed Detection",
   parts: "Airplane Parts Management System",

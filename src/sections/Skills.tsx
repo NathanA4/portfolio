@@ -11,7 +11,6 @@ const anchorFor = (id: string) =>
 export function Skills() {
   const [selected, setSelected] = useState("Flask");
   const evidence = skillEvidence[selected] ?? [];
-  const usedCount = Object.keys(skillEvidence).length;
 
   return (
     <Section
@@ -102,9 +101,6 @@ export function Skills() {
               </motion.div>
             </AnimatePresence>
           </div>
-          <p className="mt-4 font-mono text-[11px] text-muted">
-            {usedCount} of {skills.reduce((a, g) => a + g.items.length, 0)} skills are linked to work on this page
-          </p>
         </div>
       </div>
     </Section>

@@ -87,54 +87,6 @@
   }
 }
 
-@layer components {
-  .range {
-    -webkit-appearance: none;
-    appearance: none;
-    height: 18px;
-    background: transparent;
-    cursor: pointer;
-  }
-  .range::-webkit-slider-runnable-track {
-    height: 2px;
-    background: rgb(var(--line));
-    border-radius: 2px;
-  }
-  .range::-moz-range-track {
-    height: 2px;
-    background: rgb(var(--line));
-  }
-  .range::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    margin-top: -7px;
-    height: 16px;
-    width: 16px;
-    border-radius: 999px;
-    background: rgb(var(--bg));
-    border: 2px solid rgb(var(--fg));
-    transition: transform 0.15s;
-  }
-  .range::-moz-range-thumb {
-    height: 12px;
-    width: 12px;
-    border-radius: 999px;
-    background: rgb(var(--bg));
-    border: 2px solid rgb(var(--fg));
-  }
-  .range:hover::-webkit-slider-thumb {
-    transform: scale(1.15);
-  }
-  .range:focus-visible {
-    outline: none;
-  }
-  .range:focus-visible::-webkit-slider-thumb {
-    box-shadow: 0 0 0 3px rgb(var(--accent) / 0.45);
-  }
-  .range:focus-visible::-moz-range-thumb {
-    box-shadow: 0 0 0 3px rgb(var(--accent) / 0.45);
-  }
-}
-
 .case-dialog[open] {
   animation: case-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }

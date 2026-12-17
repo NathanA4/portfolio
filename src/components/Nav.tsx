@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { Command, FileText, Menu, X } from "lucide-react";
+import { FileText, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { sections } from "../data/profile";
 import { useActiveSection } from "../hooks/useActiveSection";
@@ -10,9 +10,9 @@ import { ThemeToggle } from "./ThemeToggle";
 
 const ids = sections.map((s) => s.id);
 
-type Props = { theme: Theme; onToggleTheme: () => void; onOpenPalette?: () => void };
+type Props = { theme: Theme; onToggleTheme: () => void };
 
-export function Nav({ theme, onToggleTheme, onOpenPalette }: Props) {
+export function Nav({ theme, onToggleTheme }: Props) {
   const active = useActiveSection(ids);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -73,18 +73,6 @@ export function Nav({ theme, onToggleTheme, onOpenPalette }: Props) {
         </ul>
 
         <div className="flex items-center gap-2">
-          {onOpenPalette && (
-            <button
-              type="button"
-              onClick={onOpenPalette}
-              className="hidden h-9 items-center gap-2 rounded-full border border-line px-3 text-[12px] text-muted transition-colors hover:border-fg/40 hover:text-fg sm:flex"
-              aria-label="Open command palette"
-              aria-keyshortcuts="Control+K Meta+K"
-            >
-              <Command size={13} />
-              <span className="font-mono">K</span>
-            </button>
-          )}
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <a href={RESUME_PDF} target="_blank" rel="noopener" className="btn-solid hidden h-9 sm:inline-flex">
             <FileText size={14} /> Resume

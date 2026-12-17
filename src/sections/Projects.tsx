@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { CaseStudy } from "../components/CaseStudy";
 import { GitHubIcon } from "../components/Icons";
+import { PaymentDemo } from "../components/PaymentDemo";
 import { ProjectVisual } from "../components/ProjectVisual";
 import { Reveal } from "../components/Reveal";
 import { Section } from "../components/Section";
@@ -17,7 +18,7 @@ export function Projects() {
       id="projects"
       index="04"
       title="Selected projects"
-      intro="Four projects across energy modelling, computer vision, and full-stack web development. Open any of them for the full case study."
+      intro="Four projects across payments, computer vision, and full-stack web development. Open any of them for the full case study."
     >
       <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
         <ol className="border-t border-line">
@@ -102,12 +103,24 @@ export function Projects() {
                 <dd className="mt-1">{active.period}</dd>
               </div>
               <div className="col-span-2">
-                <dt className="eyebrow">Result</dt>
+                <dt className="eyebrow">{active.inProgress ? "Status" : "Result"}</dt>
                 <dd className="mt-1 text-fg/85">{active.outcome[0]}</dd>
               </div>
             </dl>
           </div>
         </div>
+      </div>
+
+      <div className="mt-16 grid gap-6 md:mt-20 md:grid-cols-[12rem_1fr] md:gap-10">
+        <div>
+          <h3 className="eyebrow">Try to charge twice</h3>
+          <p className="mt-3 max-w-md text-[13px] leading-relaxed text-muted md:max-w-[11rem]">
+            A browser demo of the design I'm building for TransactionHub. Simulated funds only.
+          </p>
+        </div>
+        <Reveal className="min-w-0">
+          <PaymentDemo />
+        </Reveal>
       </div>
       <CaseStudy project={open} onClose={() => setOpen(null)} />
     </Section>

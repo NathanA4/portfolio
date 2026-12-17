@@ -19,8 +19,8 @@ export function ProjectVisual({ kind, active }: { kind: Project["visual"]; activ
 
   const common = "h-full w-full";
   switch (kind) {
-    case "dispatch":
-      return <DispatchArt tick={tick} className={common} />;
+    case "payments":
+      return <PaymentsArt tick={tick} className={common} />;
     case "parking":
       return <ParkingArt tick={tick} className={common} />;
     case "detection":
@@ -30,42 +30,48 @@ export function ProjectVisual({ kind, active }: { kind: Project["visual"]; activ
   }
 }
 
-function DispatchArt({ tick, className }: { tick: number; className: string }) {
-  // Stacked hourly bars: baseload, solar, storage, against a demand line.
-  const bars = Array.from({ length: 24 }, (_, h) => {
-    const solar = Math.max(0, Math.sin(((h - 6) / 13) * Math.PI)) * 34;
-    const base = 18;
-    const demand = 40 + 12 * Math.exp(-((h - 19) ** 2) / 8) + 6 * Math.exp(-((h - 8) ** 2) / 6);
-    const storage = Math.max(0, demand - base - solar);
-    return { base, solar: Math.min(solar, demand - base), storage, demand };
-  });
-  const hi = tick % 24;
+function PaymentsArt({ tick, className }: { tick: number; className: string }) {
+  // A request passes through the engine to the gateway and ledger; a retry stops at the key check.
+  const step = tick % 6;
+  const retry = step >= 4;
+  const boxes = [
+    { x: 8, y: 46, label: "Client", on: step === 0 || step === 4 },
+    { x: 70, y: 46, label: "Key check", on: step === 1 || step === 5 },
+    { x: 132, y: 46, label: "Engine", on: step === 2 },
+    { x: 188, y: 16, label: "Gateway", on: step === 3 },
+    { x: 188, y: 76, label: "Ledger", on: step === 3 },
+  ];
+  const width = (l: string) => (l === "Key check" ? 48 : 44);
+  const line = (on: boolean) => ({ stroke: on ? "rgb(var(--accent))" : "rgb(var(--fg) / 0.25)", fill: "none" });
   return (
     <svg viewBox="0 0 240 120" className={className} aria-hidden="true">
-      {bars.map((b, i) => {
-        const x = 12 + i * 9.2;
-        const s = 1.4;
-        return (
-          <g key={i} opacity={i === hi ? 1 : 0.75}>
-            <rect x={x} y={110 - b.base * s} width={6.5} height={b.base * s} fill="rgb(var(--muted) / 0.45)" />
-            <rect x={x} y={110 - (b.base + b.solar) * s} width={6.5} height={b.solar * s} fill="rgb(var(--elec) / 0.85)" />
-            <rect
-              x={x}
-              y={110 - (b.base + b.solar + b.storage) * s}
-              width={6.5}
-              height={b.storage * s}
-              fill={i === hi ? "rgb(var(--accent))" : "rgb(var(--accent) / 0.55)"}
-            />
-          </g>
-        );
-      })}
-      <polyline
-        points={bars.map((b, i) => `${15 + i * 9.2},${110 - b.demand * 1.4}`).join(" ")}
-        fill="none"
-        stroke="rgb(var(--fg))"
-        strokeDasharray="3 2"
-        strokeWidth={1}
-      />
+      <path d="M52 57 H70" {...line(step === 1 || step === 5)} />
+      <path d="M118 57 H132" {...line(step === 2)} />
+      <path d="M176 57 H182 V27 H188 M182 57 V87 H188" {...line(step === 3)} />
+      {boxes.map((b) => (
+        <g key={b.label}>
+          <rect
+            x={b.x}
+            y={b.y}
+            width={width(b.label)}
+            height={22}
+            rx={3}
+            fill={b.on ? "rgb(var(--accent) / 0.12)" : "rgb(var(--bg))"}
+            stroke={b.on ? "rgb(var(--accent))" : "rgb(var(--line))"}
+          />
+          <text
+            x={b.x + width(b.label) / 2}
+            y={b.y + 13.5}
+            textAnchor="middle"
+            className={`font-mono text-[7.5px] ${b.on ? "fill-fg" : "fill-muted"}`}
+          >
+            {b.label}
+          </text>
+        </g>
+      ))}
+      <text x={8} y={112} className="fill-muted font-mono text-[7.5px]">
+        {retry ? "retry: same key, charged once" : "new payment"}
+      </text>
     </svg>
   );
 }

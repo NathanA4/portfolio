@@ -1,14 +1,8 @@
-import { ArrowUpRight, FlaskConical } from "lucide-react";
-import { lazy, Suspense } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { Section } from "../components/Section";
 import { Spotlight } from "../components/Spotlight";
 import { publications, researchHighlights } from "../data/profile";
-
-// The explorer is interactive but below the fold, so it loads in its own chunk.
-const DispatchExplorer = lazy(() =>
-  import("../components/DispatchExplorer").then((m) => ({ default: m.DispatchExplorer })),
-);
 
 export function Research() {
   const [paper, review] = publications;
@@ -77,19 +71,6 @@ export function Research() {
           ))}
           </ul>
         </Spotlight>
-
-        <div className="md:mt-10">
-          <p className="eyebrow">Try the dispatch logic</p>
-          <p className="mt-3 max-w-[11rem] text-[12px] leading-relaxed text-muted">
-            <FlaskConical size={13} className="mb-1 inline text-accent" aria-hidden="true" /> A simplified browser version
-            of the dispatch order from the paper, with synthetic profiles. The numbers are illustrative only.
-          </p>
-        </div>
-        <Reveal className="min-w-0 md:mt-10">
-          <Suspense fallback={<div className="h-[34rem] animate-pulse rounded-2xl border border-line bg-surface/40" />}>
-            <DispatchExplorer />
-          </Suspense>
-        </Reveal>
       </div>
     </Section>
   );

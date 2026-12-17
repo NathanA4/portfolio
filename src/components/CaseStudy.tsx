@@ -55,12 +55,12 @@ export function CaseStudy({ project, onClose }: Props) {
             <div className="mt-8 aspect-[2/1] rounded-xl border border-line bg-surface/50 p-4">
               <ProjectVisual kind={project.visual} active />
             </div>
-            <p className="mt-2 font-mono text-[10.5px] text-muted">Illustration of how the system works, not a product screenshot.</p>
+            <p className="mt-2 font-mono text-[10.5px] text-muted">{project.inProgress ? "Illustration of the planned design, not a product screenshot." : "Illustration of how the system works, not a product screenshot."}</p>
 
             <h3 className="eyebrow mt-10">The problem</h3>
             <p className="mt-3 text-[16px] leading-relaxed text-fg/85">{project.problem}</p>
 
-            <h3 className="eyebrow mt-10">What I built</h3>
+            <h3 className="eyebrow mt-10">{project.inProgress ? "Built so far" : "What I built"}</h3>
             <ol className="mt-4 space-y-4">
               {project.approach.map((a, i) => (
                 <li key={a} className="grid grid-cols-[2rem_1fr] text-[15px] leading-relaxed text-fg/85">
@@ -70,7 +70,7 @@ export function CaseStudy({ project, onClose }: Props) {
               ))}
             </ol>
 
-            <h3 className="eyebrow mt-10">Outcome</h3>
+            <h3 className="eyebrow mt-10">{project.inProgress ? "Status" : "Outcome"}</h3>
             <ul className="mt-4 divide-y divide-line border-y border-line">
               {project.outcome.map((o) => (
                 <li key={o} className="py-3 text-[15px]">
